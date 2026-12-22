@@ -23,7 +23,7 @@
       "react-app"
     ]
   },
-  "proxy": "https://e-commerce-backend-1p3o.onrender.com",
+  "proxy": "https://e-commerce-hkan.onrender.com/",
   "browserslist": {
     "production": [
       ">0.2%",
