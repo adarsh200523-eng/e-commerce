@@ -3,7 +3,6 @@ import { useParams, Link } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { addToCart } from '../redux/cartSlice';
 import '../styles/product.css';
-import API_BASE_URL from '../api';
 
 const ProductDetail = () => {
   const { id } = useParams();
@@ -14,7 +13,8 @@ const ProductDetail = () => {
   useEffect(() => {
     const fetchProduct = async () => {
       try {
-        const res = await fetch(`${API_BASE_URL}/api/products/${id}`);
+        const res = await fetch(`/api/products/${id}`);
+        if (!res.ok) throw new Error(`Product request failed: ${res.status}`);
         const data = await res.json();
         setProduct(data);
       } catch (error) {
@@ -85,5 +85,8 @@ const ProductDetail = () => {
     </div>
   );
 };
+
+export default ProductDetail;
+
 
 export default ProductDetail;
