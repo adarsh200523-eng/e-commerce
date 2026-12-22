@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import ProductCard from '../components/ProductCard';
 import '../styles/product.css';
-import API_BASE_URL from '../api';
 const Shop = () => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -10,7 +9,8 @@ const Shop = () => {
   useEffect(() => { 
     const fetchProducts = async () => {
       try {
-        const res = await fetch('${API_BASE_URL}/api/products');
+        const res = await fetch('/api/products');
+        if (!res.ok) throw new Error(`Products request failed: ${res.status}`);
         const data = await res.json();
         setProducts(data);
       } catch (error) {
